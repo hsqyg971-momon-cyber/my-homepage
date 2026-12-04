@@ -19,6 +19,7 @@
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#game">Game</a></li>
+          <li><a href="#gallery">Gallery</a></li>
           <li><a href="#works">Works</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -79,7 +80,51 @@
       </div>
     </section>
 
-    <!-- 作品・コンテンツ一覧 -->
+    <!-- ▼ 新設：カード型ギャラリー（動画・画像） ▼ -->
+    <section id="gallery" class="section">
+      <h2 class="section-title">Movie & Art Gallery</h2>
+      <div class="gallery-grid">
+        
+        <!-- 作品1：ショート動画（再生コントロール付き・自動ループ設定も可） -->
+        <article class="card gallery-card">
+          <div class="media-wrapper">
+            <video src="movie1.mp4" controls loop muted playsinline preload="metadata"></video>
+          </div>
+          <div class="gallery-info">
+            <span class="card-badge badge-video">Movie</span>
+            <h3>ショート動画タイトル</h3>
+            <p>作成した短いアニメーション動画です。再生ボタンで視聴できます。</p>
+          </div>
+        </article>
+
+        <!-- 作品2：静止画イラスト -->
+        <article class="card gallery-card">
+          <div class="media-wrapper">
+            <img src="art1.jpg" alt="イラスト作品1" loading="lazy">
+          </div>
+          <div class="gallery-info">
+            <span class="card-badge">Illustration</span>
+            <h3>イラスト作品 1</h3>
+            <p>キャラクターや風景をテーマに制作したデジタルイラストです。</p>
+          </div>
+        </article>
+
+        <!-- 作品3：静止画イラスト（または2本目の動画） -->
+        <article class="card gallery-card">
+          <div class="media-wrapper">
+            <img src="art2.jpg" alt="イラスト作品2" loading="lazy">
+          </div>
+          <div class="gallery-info">
+            <span class="card-badge">Illustration</span>
+            <h3>イラスト作品 2</h3>
+            <p>制作記録やデザインバリエーションのサンプルです。</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- その他 作品・コンテンツ一覧 -->
     <section id="works" class="section">
       <h2 class="section-title">Works & Contents</h2>
       <div class="grid">
@@ -93,8 +138,8 @@
         <article class="card work-card">
           <div class="card-badge">Gallery</div>
           <h3>創作ギャラリー</h3>
-          <p>制作したデジタルアートやイラスト作品、グラフィック素材のまとめです。</p>
-          <a href="#" class="btn">ギャラリーへ</a>
+          <p>制作したショート動画やデジタルアート作品のアーカイブです。</p>
+          <a href="#gallery" class="btn">ギャラリーを見る</a>
         </article>
 
         <article class="card work-card">
