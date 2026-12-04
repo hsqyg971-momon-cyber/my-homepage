@@ -9,7 +9,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   line-height: 1.7;
   color: #1e293b;
-  background-color: #ffffff; /* 画像を明るく際立たせる白ベース */
+  background-color: #ffffff;
   min-height: 100vh;
 }
 
@@ -23,7 +23,7 @@ a:hover {
   opacity: 0.8;
 }
 
-/* スクロール固定背景画像（全体表示＆明るさアップ） */
+/* スクロール固定背景画像 */
 .fixed-bg {
   position: fixed;
   top: 0;
@@ -31,12 +31,12 @@ a:hover {
   width: 100vw;
   height: 100vh;
   background-image: url('hero.jpg');
-  background-size: contain;         /* 画像を切り取らず、全体が必ず画面内に収まるように表示 */
-  background-position: center;      /* 画面中央に配置 */
-  background-repeat: no-repeat;     /* 繰り返しを無効化 */
+  background-size: min(85vw, 110vh) auto;
+  background-position: center center;
+  background-repeat: no-repeat;
   z-index: -1;
-  opacity: 0.8;                     /* イラストがしっかり視認できる明るさ */
-  pointer-events: none;             /* クリックなどの操作を邪魔しない設定 */
+  opacity: 0.8;
+  pointer-events: none;
 }
 
 /* レイアウト共通コンテナ */
@@ -72,7 +72,7 @@ a:hover {
 .nav ul {
   display: flex;
   list-style: none;
-  gap: 20px;
+  gap: 16px;
 }
 
 .nav a {
@@ -85,7 +85,7 @@ a:hover {
   color: #2563eb;
 }
 
-/* ヒーローセクション（背後のイラストが見えるよう適度に透過） */
+/* ヒーローセクション */
 .hero {
   background: rgba(15, 23, 42, 0.55);
   backdrop-filter: blur(3px);
@@ -117,17 +117,15 @@ a:hover {
   font-size: 1.5rem;
   color: #0f172a;
   margin-bottom: 24px;
-  padding-bottom: 8px;
+  padding: 6px 14px 8px;
   border-bottom: 3px solid #0284c7;
   display: inline-block;
-  background-color: rgba(255, 255, 255, 0.9);
-  padding-left: 12px;
-  padding-right: 12px;
+  background-color: rgba(255, 255, 255, 0.92);
   border-radius: 6px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-/* カード共通スタイル（背景が明るくても文字がくっきり読めるよう白地を保持） */
+/* カード共通スタイル */
 .card {
   background-color: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(6px);
@@ -184,6 +182,79 @@ a:hover {
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+/* --- カード型ギャラリー用スタイル --- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.gallery-card {
+  padding: 0;                     /* 画像・動画をカード上端にぴったり合わせる */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
+}
+
+.media-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;           /* 16:9の枠で高さを揃えて綺麗に並べる */
+  background-color: #0f172a;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-wrapper video,
+.media-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;              /* 枠内に隙間なくフィット（全体を見せたい場合は contain に変更可） */
+  display: block;
+}
+
+.gallery-info {
+  padding: 20px;
+  flex-grow: 1;
+}
+
+.gallery-info h3 {
+  font-size: 1.15rem;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.gallery-info p {
+  font-size: 0.9rem;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* バッジ色分け */
+.card-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0284c7;
+  background-color: #e0f2fe;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  margin-bottom: 10px;
+}
+
+.badge-video {
+  color: #be123c;
+  background-color: #ffe4e6;
 }
 
 /* ボタン群 */
@@ -247,18 +318,6 @@ a:hover {
   justify-content: space-between;
 }
 
-.card-badge {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #0284c7;
-  background-color: #e0f2fe;
-  padding: 4px 10px;
-  border-radius: 9999px;
-  margin-bottom: 12px;
-}
-
 .work-card h3 {
   font-size: 1.2rem;
   color: #0f172a;
@@ -320,6 +379,12 @@ a:hover {
     height: auto;
     padding: 12px 20px;
     gap: 8px;
+  }
+
+  .nav ul {
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
   }
   
   .hero h2 {
